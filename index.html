@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice - SET A (30 Tasks) | Professional Version</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #06d6a0;
+            --danger: #ef476f;
+            --warning: #ffd166;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .task {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .task:hover {
+            transform: translateY(-5px);
+        }
+        h3 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 8px 8px 8px 0;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #3a56d4;
+            transform: scale(1.05);
+        }
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #f0f4f8;
+            min-height: 50px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            border-left: 5px solid var(--primary);
+        }
+        .success { border-left-color: var(--success); background: #e6f9f2; color: #065f46; }
+        .error { border-left-color: var(--danger); background: #fce8ec; color: #9f1239; }
+        #timer {
+            font-size: 4em;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: bold;
+            color: var(--dark);
+            font-family: 'Digital-7', monospace;
+        }
+        .timer-buttons {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            .task { padding: 20px; }
+            h1 { font-size: 2em; }
+            #timer { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript Practice Tasks</h1>
+        <p class="subtitle">SET A — 30 Professional Tasks with Enhanced Features</p>
+
+        <!-- 1. Reverse String -->
+        <div class="task">
+            <h3>1. Reverse a String</h3>
+            <input type="text" id="str1" placeholder="Enter any text">
+            <button onclick="reverseStr()">Reverse Text</button>
+            <div class="result" id="result1"></div>
+        </div>
+
+        <!-- 2. Extract 3rd & 4th -->
+        <div class="task">
+            <h3>2. Extract 3rd and 4th Characters</h3>
+            <input type="text" id="str2" placeholder="Enter at least 4 characters">
+            <button onclick="extract34()">Extract</button>
+            <div class="result" id="result2"></div>
+        </div>
+
+        <!-- 3. Longest Word -->
+        <div class="task">
+            <h3>3. Find the Longest Word</h3>
+            <input type="text" id="str3" placeholder="Type a sentence with multiple words">
+            <button onclick="longestWord()">Find Longest</button>
+            <div class="result" id="result3"></div>
+        </div>
+
+        <!-- 4. Toggle Case -->
+        <div class="task">
+            <h3>4. Toggle Case (UPPER ↔ lower)</h3>
+            <input type="text" id="str4" placeholder="Type anything">
+            <button onclick="toggleCase()">Toggle Case</button>
+            <div class="result" id="result4"></div>
+        </div>
+
+        <!-- 5. Substring Index -->
+        <div class="task">
+            <h3>5. Find Substring Position</h3>
+            <input type="text" id="str5" placeholder="Main text here">
+            <input type="text" id="sub5" placeholder="Search for this">
+            <button onclick="findSub()">Search</button>
+            <div class="result" id="result5"></div>
+        </div>
+
+        <!-- 6. Text Statistics -->
+        <div class="task">
+            <h3>6. Text Statistics</h3>
+            <textarea id="str6" rows="5" placeholder="Paste or type any text here..."></textarea>
+            <button onclick="countStats()">Analyze Text</button>
+            <div class="result" id="result6"></div>
+        </div>
+
+        <!-- 7-10. Arrays -->
+        <div class="task">
+            <h3>7-10. Array Operations (Fruits)</h3>
+            <button class="btn-small" onclick="showFruits()">Show 3rd Fruit</button>
+            <button class="btn-small" onclick="lastFruit()">Last Fruit (Alert)</button>
+            <button class="btn-small" onclick="tenthChar()">10th Char (Prompt)</button>
+            <button class="btn-small" onclick="displayWithLoop()">List All (Loop)</button>
+            <div class="result" id="result7"></div>
+        </div>
+
+        <!-- 11. Map Double -->
+        <div class="task">
+            <h3>11. Double Numbers using map()</h3>
+            <button onclick="doubleArray()">Double [1,2,3,4,5]</button>
+            <div class="result" id="result11"></div>
+        </div>
+
+        <!-- 12. Remove Duplicates -->
+        <div class="task">
+            <h3>12. Remove Duplicates</h3>
+            <button onclick="removeDup()">Remove from [1,2,2,3,4,4,5]</button>
+            <div class="result" id="result12"></div>
+        </div>
+
+        <!-- 13-14. splice Demo -->
+        <div class="task">
+            <h3>13-14. splice() - Remove & Insert</h3>
+            <button onclick="spliceDemo()">Run Demo</button>
+            <div class="result" id="result13"></div>
+        </div>
+
+        <!-- 15-19. Calculator -->
+        <div class="task">
+            <h3>15-19. Calculator (+ − × ÷)</h3>
+            <input type="number" id="numA" placeholder="First number" style="width:35%">
+            <select id="operation" style="width:15%; padding:12px">
+                <option>+</option>
+                <option>-</option>
+                <option>*">×</option>
+                <option>/">÷</option>
+            </select>
+            <input type="number" id="numB" placeholder="Second number" style="width:35%">
+            <button onclick="calculate()">Calculate</button>
+            <div class="result" id="result15"></div>
+        </div>
+
+        <!-- 20. Phone Validation -->
+        <div class="task">
+            <h3>20. Validate 10-Digit Phone Number</h3>
+            <input type="text" id="phone" maxlength="10" placeholder="e.g. 1234567890">
+            <button onclick="checkPhone()">Check</button>
+            <div class="result" id="result20"></div>
+        </div>
+
+        <!-- 21-23. Validation -->
+        <div class="task">
+            <h3>21-23. Input Validation</h3>
+            <input type="text" id="valInput" placeholder="Test your input here">
+            <button onclick="checkOnlyNumbers()">Only Numbers?</button>
+            <button onclick="checkOnlyLetters()">Only Letters?</button>
+            <div class="result" id="result21"></div>
+        </div>
+
+        <!-- 24-26. Signup Form -->
+        <div class="task">
+            <h3>24-26. Signup Form (with Email Validation)</h3>
+            <form id="signupForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="pass" placeholder="Password" required>
+                </div>
+                <button type="submit">Submit Form</button>
+                <button type="reset">Clear</button>
+            </form>
+            <div class="result" id="submittedData"></div>
+        </div>
+
+        <!-- 27-28. Person Object -->
+        <div class="task">
+            <h3>27-28. Display Person Object</h3>
+            <button onclick="showPerson()">Show Details</button>
+            <div class="result" id="personDisplay"></div>
+        </div>
+
+        <!-- 29. Stopwatch -->
+        <div class="task">
+            <h3>29. Professional Stopwatch</h3>
+            <div id="timer">00:00:00</div>
+            <div class="timer-buttons">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="stopTimer()">Stop</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+
+        <!-- 30. Background Color -->
+        <div class="task">
+            <h3>30. Change Background Color</h3>
+            <button onclick="changeColor()">Click to Change Color</button>
+            <div class="result">Current background will change with each click!</div>
+        </div>
+    </div>
+
+    <script>
+        // Utility function to show result
+        function showResult(id, message, type = 'default') {
+            const el = document.getElementById(id);
+            el.innerHTML = message;
+            el.className = 'result';
+            if (type === 'success') el.classList.add('success');
+            if (type === 'error') el.classList.add('error');
+        }
+
+        // 1. Reverse
+        function reverseStr() {
+            const str = document.getElementById("str1").value.trim();
+            if (!str) return showResult("result1", "Please enter text!", "error");
+            const reversed = str.split('').reverse().join('');
+            showResult("result1", `<strong>Original:</strong> ${str}<br><strong>Reversed:</strong> ${reversed}`, "success");
+        }
+
+        // 2. Extract 3rd & 4th
+        function extract34() {
+            const str = document.getElementById("str2").value;
+            if (str.length < 4) return showResult("result2", "Text must be at least 4 characters long!", "error");
+            showResult("result2", `3rd character: <strong>${str[2]}</strong><br>4th character: <strong>${str[3]}</strong>`, "success");
+        }
+
+        // 3. Longest word
+        function longestWord() {
+            const str = document.getElementById("str3").value.trim();
+            if (!str) return showResult("result3", "Please enter a sentence!", "error");
+            const words = str.split(/\s+/).filter(w => w.length > 0);
+            const longest = words.reduce((a, b) => a.length > b.length ? a : b, "");
+            showResult("result3", `Longest word: <strong>${longest}</strong> (${longest.length} letters)`, "success");
+        }
+
+        // 4. Toggle case
+        function toggleCase() {
+            const str = document.getElementById("str4").value;
+            if (!str) return showResult("result4", "Enter text first!", "error");
+            const toggled = str.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('');
+            showResult("result4", toggled, "success");
+        }
+
+        // 5. Substring
+        function findSub() {
+            const main = document.getElementById("str5").value;
+            const sub = document.getElementById("sub5").value;
+            if (!main || !sub) return showResult("result5", "Both fields are required!", "error");
+            const index = main.indexOf(sub);
+            showResult("result5", index === -1 ? `"<strong>${sub}</strong>" not found.` : `Found at index: <strong>${index}</strong>`, index === -1 ? "error" : "success");
+        }
+
+        // 6. Stats
+        function countStats() {
+            const str = document.getElementById("str6").value;
+            const words = str.trim() === '' ? 0 : str.trim().split(/\s+/).length;
+            const chars = str.length;
+            const spaces = (str.match(/\s/g) || []).length;
+            const special = (str.match(/[^a-zA-Z0-9\s]/g) || []).length;
+            showResult("result6", `
+                <strong>Words:</strong> ${words}<br>
+                <strong>Characters:</strong> ${chars}<br>
+                <strong>Spaces:</strong> ${spaces}<br>
+                <strong>Special Symbols:</strong> ${special}
+            `, "success");
+        }
+
+        // 7-10. Arrays
+        const fruits = ["Apple", "Banana", "Orange", "Pomegranate", "Grape", "Melon", "Watermelon"];
+
+        function showFruits() {
+            showResult("result7", `Third fruit: <strong>${fruits[2]}</strong> (Orange)`, "success");
+        }
+
+        function lastFruit() {
+            alert(`Last fruit: ${fruits[fruits.length - 1]}`);
+        }
+
+        function tenthChar() {
+            const input = prompt("Enter text (at least 10 characters):");
+            if (input && input.length >= 10) {
+                alert(`10th character: "${input[9]}"`);
+            } else {
+                alert("Invalid input or too short!");
+            }
+        }
+
+        function displayWithLoop() {
+            let list = "<ol>";
+            fruits.forEach((f, i) => list += `<li>${i+1}. ${f}</li>`);
+            list += "</ol>";
+            showResult("result7", `<strong>Fruit List:</strong>${list}`, "success");
+        }
+
+        // 11-14. Array methods
+        function doubleArray() {
+            const doubled = [1,2,3,4,5].map(n => n * 2);
+            showResult("result11", `Original: [1,2,3,4,5]<br>Doubled: <strong>[${doubled.join(", ")}]</strong>`, "success");
+        }
+
+        function removeDup() {
+            const unique = [...new Set([1,2,2,3,4,4,5])];
+            showResult("result12", `After removing duplicates: <strong>[${unique.join(", ")}]</strong>`, "success");
+        }
+
+        function spliceDemo() {
+            let arr = [10, 20, 30, 40, 50];
+            const demo = [...arr];
+            demo.splice(2, 2);        // remove 30,40
+            demo.splice(1, 0, 25, 35); // insert
+            showResult("result13", `Original: [10,20,30,40,50]<br>After splice: <strong>[${demo.join(", ")}]</strong>`, "success");
+        }
+
+        // 15-19. Calculator
+        function calculate() {
+            const a = parseFloat(document.getElementById("numA").value);
+            const b = parseFloat(document.getElementById("numB").value);
+            const op = document.getElementById("operation").value;
+
+            if (isNaN(a) || isNaN(b)) return showResult("result15", "Please enter valid numbers!", "error");
+
+            let result;
+            switch(op) {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = b === 0 ? "Cannot divide by zero!" : a / b; break;
+            }
+            const symbol = op === '*' ? '×' : op === '/' ? '÷' : op;
+            showResult("result15", `<strong>${a} ${symbol} ${b} = ${result}</strong>`, "success");
+        }
+
+        // 20. Phone
+        function checkPhone() {
+            const phone = document.getElementById("phone").value;
+            if (/^\d{10}$/.test(phone)) {
+                showResult("result20", "Valid 10-digit phone number! ✓", "success");
+            } else {
+                showResult("result20", "Invalid! Must be exactly 10 digits.", "error");
+            }
+        }
+
+        // 21-23. Validation
+        function checkOnlyNumbers() {
+            const val = document.getElementById("valInput").value;
+            if (/^\d+$/.test(val)) {
+                showResult("result21", "Only numbers detected ✓", "success");
+            } else {
+                showResult("result21", val ? "Contains letters or symbols" : "Empty input", "error");
+            }
+        }
+
+        function checkOnlyLetters() {
+            const val = document.getElementById("valInput").value;
+            if (/^[a-zA-Z]+$/.test(val)) {
+                showResult("result21", "Only letters detected ✓", "success");
+            } else {
+                showResult("result21", val ? "Contains numbers or symbols" : "Empty input", "error");
+            }
+        }
+
+        // 24-26. Form
+        document.getElementById("signupForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("pass").value;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Please enter a valid email address!");
+                return;
+            }
+
+            document.getElementById("submittedData").innerHTML = `
+                <strong>Form Submitted Successfully!</strong><br><br>
+                Name: <strong>${name}</strong><br>
+                Email: <strong>${email}</strong><br>
+                Password: <strong>${pass.length} characters</strong> (hidden for security)
+            `;
+            document.getElementById("submittedData").className = "result success";
+        });
+
+        // 27-28. Person
+        const person = { name: "Sarah Johnson", age: 28, gender: "Female" };
+        function showPerson() {
+            showResult("personDisplay", `
+                <strong>Name:</strong> ${person.name}<br>
+                <strong>Age:</strong> ${person.age}<br>
+                <strong>Gender:</strong> ${person.gender}
+            `, "success");
+        }
+
+        // 29. Stopwatch
+        let timerInterval = null;
+        let [hours, minutes, seconds] = [0, 0, 0];
+
+        function formatTime() {
+            return `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+        }
+
+        function updateTimer() {
+            document.getElementById("timer").textContent = formatTime();
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                seconds++;
+                if (seconds === 60) { seconds = 0; minutes++; }
+                if (minutes === 60) { minutes = 0; hours++; }
+                updateTimer();
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function stopTimer() {
+            pauseTimer();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            [hours, minutes, seconds] = [0, 0, 0];
+            updateTimer();
+        }
+
+        updateTimer();
+
+        // 30. Background
+        const colors = ["#c3cfe2", "#e0f7fa", "#e8f5e9", "#fff3e0", "#f3e5f5", "#fce4ec"];
+        let colorIndex = 0;
+        function changeColor() {
+            colorIndex = (colorIndex + 1) % colors.length;
+            document.body.style.background = `linear-gradient(135deg, ${colors[colorIndex]} 0%, ${colors[(colorIndex+1)%colors.length]} 100%)`;
+        }
+    </script>
+</body>
+</html>
